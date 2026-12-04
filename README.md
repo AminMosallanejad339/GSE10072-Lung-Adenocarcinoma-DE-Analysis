@@ -28,25 +28,26 @@ This project performs a full differential expression analysis on the public micr
 | Downregulated in Tumor | 562                          |
 | Significance threshold | adj.P < 0.05 & \|logFC\| > 1 |
 
----
+
 
 ## Project Structure
 
+```
 R-Bioinformatics-GSE10072/
-├── 01_raw_data/                  # Raw ExpressionSet from GEO
-├── 02_processed_data/            # Metadata + DEG tables
-├── 03_scripts/                   # Analysis scripts
-│   ├── 01_download_and_QC.R
-│   ├── 02_differential_expression.R
-│   └── 03_annotation_and_clean_plots.R
-├── 04_figures/                   # Final figures
-│   ├── 01_expression_density.png
-│   ├── 02_volcano_clean.png
-│   └── 03_heatmap_top25_clean.png
-├── 05_reports/
-├── 06_docs/
-└── README.md
----
+ ├── 01_raw_data/                  # Raw ExpressionSet from GEO
+ ├── 02_processed_data/            # Metadata + DEG tables
+ ├── 03_scripts/                   # Analysis scripts
+ │   ├── 01_download_and_QC.R
+ │   ├── 02_differential_expression.R
+ │   └── 03_annotation_and_clean_plots.R
+ ├── 04_figures/                   # Final figures
+ │   ├── 01_expression_density.png
+ │   ├── 02_volcano_clean.png
+ │   └── 03_heatmap_top25_clean.png
+ ├── 05_reports/
+ ├── 06_docs/
+ └── README.md
+```
 
 ## Methods Summary
 
