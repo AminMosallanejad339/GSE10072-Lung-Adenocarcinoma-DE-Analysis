@@ -1,2 +1,96 @@
-# GSE10072-Lung-Adenocarcinoma-DE-Analysis
-Reproducible differential expression analysis of lung adenocarcinoma (GSE10072) using R and Bioconductor
+# Differential Expression Analysis of Lung Adenocarcinoma (GSE10072)
+
+**A complete and reproducible R/Bioconductor pipeline for gene expression analysis of lung adenocarcinoma versus normal lung tissue.**
+
+[![R](https://img.shields.io/badge/R-4.4+-blue.svg)](https://www.r-project.org/)
+[![Bioconductor](https://img.shields.io/badge/Bioconductor-3.20-green.svg)](https://bioconductor.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+---
+
+## Project Overview
+
+This project performs a full differential expression analysis on the public microarray dataset **GSE10072** using the Bioconductor ecosystem in R.
+
+**Dataset:** [GSE10072](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10072)  
+- Platform: Affymetrix Human Genome U133A  
+- Samples: 58 Lung Adenocarcinoma + 49 Normal lung tissue  
+- Total probes analyzed: 22,283
+
+---
+
+## Key Results
+
+| Metric                 | Value                        |
+| ---------------------- | ---------------------------- |
+| Total significant DEGs | **859**                      |
+| Upregulated in Tumor   | 297                          |
+| Downregulated in Tumor | 562                          |
+| Significance threshold | adj.P < 0.05 & \|logFC\| > 1 |
+
+---
+
+## Project Structure
+
+R-Bioinformatics-GSE10072/
+├── 01_raw_data/                  # Raw ExpressionSet from GEO
+├── 02_processed_data/            # Metadata + DEG tables
+├── 03_scripts/                   # Analysis scripts
+│   ├── 01_download_and_QC.R
+│   ├── 02_differential_expression.R
+│   └── 03_annotation_and_clean_plots.R
+├── 04_figures/                   # Final figures
+│   ├── 01_expression_density.png
+│   ├── 02_volcano_clean.png
+│   └── 03_heatmap_top25_clean.png
+├── 05_reports/
+├── 06_docs/
+└── README.md
+---
+
+## Methods Summary
+
+1. Data was downloaded from GEO using `GEOquery`
+2. Differential expression analysis was performed with `limma` (linear modeling + empirical Bayes moderation)
+3. Genes with adjusted p-value < 0.05 and absolute log2 fold change > 1 were considered significant
+4. Visualization was performed using `ggplot2` and `pheatmap`
+
+---
+
+## Main Figures
+
+### Volcano Plot
+![Volcano Plot](04_figures/02_volcano_clean.png)
+
+### Heatmap (Top 25 DEGs)
+![Heatmap](04_figures/03_heatmap_top25_clean.png)
+
+---
+
+## How to Reproduce
+
+# Activate the environment
+conda activate stats
+
+# Navigate to the project
+cd /mnt/e/Projection/R-Bioinformatics-GSE10072
+
+# Run the full pipeline
+Rscript 03_scripts/01_download_and_QC.R
+Rscript 03_scripts/02_differential_expression.R
+Rscript 03_scripts/03_annotation_and_clean_plots.R
+
+---
+
+## Author
+
+**Amin Mosallanejad**  
+- GitHub: [aminmosallanejad339](https://github.com/aminmosallanejad339)  
+- LinkedIn: [amin-mosallanejad](https://www.linkedin.com/in/amin-mosallanejad)  
+- Email: mosallanejadamin1400@gmail.com
+
+---
+
+## License
+
+This project is licensed under the MIT License.

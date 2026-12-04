@@ -1,0 +1,28 @@
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+.Rproj.user/
+
+# Large data files (optional - uncomment if you don't want to upload them)
+# 01_raw_data/*.rds
+# 01_raw_data/*.gz
+# 01_raw_data/*.tar
+
+# Temporary and system files
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# renv (if used later)
+renv/library/
+renv/python/
+renv/staging/
+renv/local/
+
+# Output that can be regenerated
+# 04_figures/*.png   # Uncomment if you prefer not to track figures
