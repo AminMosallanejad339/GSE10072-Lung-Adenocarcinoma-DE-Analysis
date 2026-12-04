@@ -86,7 +86,7 @@ Rscript 03_scripts/03_annotation_and_clean_plots.R
 ## Author
 
 **Amin Mosallanejad**  
-- GitHub: [aminmosallanejad339](https://github.com/aminmosallanejad339)  
+- GitHub: [aminmosallanejad339]([https://github.com/aminmosallanejad339](https://github.com/AminMosallanejad339/GSE10072-Lung-Adenocarcinoma-DE-Analysis))  
 - LinkedIn: [amin-mosallanejad](https://www.linkedin.com/in/amin-mosallanejad)  
 - Email: mosallanejadamin1400@gmail.com
 
