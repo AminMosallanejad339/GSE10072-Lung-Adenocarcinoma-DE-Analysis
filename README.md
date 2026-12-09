@@ -1,3 +1,5 @@
+
+
 # Differential Expression Analysis of Lung Adenocarcinoma (GSE10072)
 
 **A complete and reproducible R/Bioconductor pipeline for gene expression analysis of lung adenocarcinoma versus normal lung tissue.**
@@ -28,12 +30,13 @@ This project performs a full differential expression analysis on the public micr
 | Downregulated in Tumor | 562                          |
 | Significance threshold | adj.P < 0.05 & \|logFC\| > 1 |
 
-
+---
 
 ## Project Structure
 
+
 ```
-R-Bioinformatics-GSE10072/
+GSE10072-Lung-Adenocarcinoma-DE-Analysis/
  ├── 01_raw_data/                  # Raw ExpressionSet from GEO
  ├── 02_processed_data/            # Metadata + DEG tables
  ├── 03_scripts/                   # Analysis scripts
@@ -70,23 +73,38 @@ R-Bioinformatics-GSE10072/
 
 ## How to Reproduce
 
-# Activate the environment
-conda activate stats
+### 1. Clone the repository
 
-# Navigate to the project
-cd /mnt/e/Projection/R-Bioinformatics-GSE10072
+```bash
+git clone https://github.com/AminMosallanejad339/GSE10072-Lung-Adenocarcinoma-DE-Analysis.git
+cd GSE10072-Lung-Adenocarcinoma-DE-Analysis
+```
 
-# Run the full pipeline
+### 2. Set up the R environment
+
+This project requires R (>= 4.4) and Bioconductor (>= 3.20). Install the required packages:
+
+```r
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+
+BiocManager::install(c("GEOquery", "limma", "ggplot2", "pheatmap"))
+```
+
+### 3. Run the full pipeline
+
+```bash
 Rscript 03_scripts/01_download_and_QC.R
 Rscript 03_scripts/02_differential_expression.R
 Rscript 03_scripts/03_annotation_and_clean_plots.R
+```
 
 ---
 
 ## Author
 
 **Amin Mosallanejad**  
-- GitHub: [aminmosallanejad339]([https://github.com/aminmosallanejad339](https://github.com/AminMosallanejad339/GSE10072-Lung-Adenocarcinoma-DE-Analysis))  
+- GitHub: [AminMosallanejad339](https://github.com/AminMosallanejad339)  
 - LinkedIn: [amin-mosallanejad](https://www.linkedin.com/in/amin-mosallanejad)  
 - Email: mosallanejadamin1400@gmail.com
 
