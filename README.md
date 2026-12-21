@@ -1,5 +1,4 @@
 
-
 # Differential Expression Analysis of Lung Adenocarcinoma (GSE10072)
 
 **A complete and reproducible R/Bioconductor pipeline for gene expression analysis of lung adenocarcinoma versus normal lung tissue.**
@@ -47,7 +46,6 @@ GSE10072-Lung-Adenocarcinoma-DE-Analysis/
  │   ├── 01_expression_density.png
  │   ├── 02_volcano_clean.png
  │   └── 03_heatmap_top25_clean.png
- ├── 05_reports/
  ├── 06_docs/
  └── README.md
 ```
