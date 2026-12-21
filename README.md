@@ -1,11 +1,11 @@
 
 # Differential Expression Analysis of Lung Adenocarcinoma (GSE10072)
 
-**A complete and reproducible R/Bioconductor pipeline for gene expression analysis of lung adenocarcinoma versus normal lung tissue.**
+**An R/Bioconductor workflow for probe-level differential expression analysis of lung adenocarcinoma versus normal lung tissue.**
 
 [![R](https://img.shields.io/badge/R-4.4+-blue.svg)](https://www.r-project.org/)
 [![Bioconductor](https://img.shields.io/badge/Bioconductor-3.20-green.svg)](https://bioconductor.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
 
 ---
 
@@ -16,7 +16,7 @@ This project performs a full differential expression analysis on the public micr
 **Dataset:** [GSE10072](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10072)  
 - Platform: Affymetrix Human Genome U133A  
 - Samples: 58 Lung Adenocarcinoma + 49 Normal lung tissue  
-- Total probes analyzed: 22,283
+- Total probe sets: 22,283
 
 ---
 
@@ -24,9 +24,9 @@ This project performs a full differential expression analysis on the public micr
 
 | Metric                 | Value                        |
 | ---------------------- | ---------------------------- |
-| Total significant DEGs | **859**                      |
-| Upregulated in Tumor   | 297                          |
-| Downregulated in Tumor | 562                          |
+| Total significant probe sets | **859**                      |
+| Upregulated probe sets | 297                          |
+| Downregulated probe sets | 562                          |
 | Significance threshold | adj.P < 0.05 & \|logFC\| > 1 |
 
 ---
@@ -54,12 +54,14 @@ GSE10072-Lung-Adenocarcinoma-DE-Analysis/
 
 1. Data was downloaded from GEO using `GEOquery`
 2. Differential expression analysis was performed with `limma` (linear modeling + empirical Bayes moderation)
-3. Genes with adjusted p-value < 0.05 and absolute log2 fold change > 1 were considered significant
+3. Probe sets with adjusted p-value < 0.05 and absolute log2 fold change > 1 were considered significant
 4. Visualization was performed using `ggplot2` and `pheatmap`
 
 ---
 
 ## Main Figures
+
+The labels in these plots are Affymetrix probe-set IDs, not gene symbols; a separate annotation step is not included in this repository.
 
 ### Volcano Plot
 ![Volcano Plot](04_figures/02_volcano_clean.png)
@@ -71,6 +73,8 @@ GSE10072-Lung-Adenocarcinoma-DE-Analysis/
 
 ## How to Reproduce
 
+The GEO series matrix contains processed expression values (RMA-normalized for GPL96); the saved `GSE10072_raw.rds` filename is retained for compatibility and does not mean raw CEL intensity files.
+
 ### 1. Clone the repository
 
 ```bash
@@ -80,7 +84,7 @@ cd GSE10072-Lung-Adenocarcinoma-DE-Analysis
 
 ### 2. Set up the R environment
 
-This project requires R (>= 4.4) and Bioconductor (>= 3.20). Install the required packages:
+This project was developed with R (>= 4.4) and Bioconductor (>= 3.20). Install the required packages:
 
 ```r
 if (!require("BiocManager", quietly = TRUE))
