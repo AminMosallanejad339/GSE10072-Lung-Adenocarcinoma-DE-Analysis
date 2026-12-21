@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "Differential Expression Analysis of Lung Adenocarcinoma (GSE10072)"
+type: software
+authors:
+  - family-names: Mosallanejad
+    given-names: Amin
+    email: mosallanejadamin1400@gmail.com
+license: MIT
+repository-code: "https://github.com/AminMosallanejad339/GSE10072-Lung-Adenocarcinoma-DE-Analysis"
+keywords:
+  - lung adenocarcinoma
+  - differential expression
+  - microarray
+  - GEO
+  - GSE10072
+  - R
+  - Bioconductor
+abstract: "A reproducible R/Bioconductor workflow for differential expression analysis of lung adenocarcinoma versus normal lung tissue using GEO dataset GSE10072 and limma."
