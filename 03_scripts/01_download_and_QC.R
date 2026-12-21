@@ -17,10 +17,16 @@ suppressPackageStartupMessages({
 })
 
 # -----------------------------
-# 2. Set paths (important for WSL)
+# 2. Resolve project directory
 # -----------------------------
-# Change this only if your project path is different
-project_dir <- "/mnt/e/Projection/R-Bioinformatics-GSE10072"
+# Resolve the project root from this script's location (portable across systems)
+script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+if (length(script_arg) == 0) {
+  stop("Run this script with Rscript from the command line.")
+}
+script_path <- normalizePath(sub("^--file=", "", script_arg[1]),
+                              winslash = "/", mustWork = TRUE)
+project_dir <- dirname(dirname(script_path))
 setwd(project_dir)
 
 # Create required folders
@@ -46,7 +52,7 @@ cat(">>> Download completed.\n")
 cat("Number of samples :", ncol(gse), "\n")
 cat("Number of probes  :", nrow(gse), "\n\n")
 
-# Save raw ExpressionSet
+# Save the GEO series-matrix ExpressionSet (processed expression values, not raw CEL files)
 saveRDS(gse, file = "01_raw_data/GSE10072_raw.rds")
 cat(">>> Raw ExpressionSet saved: 01_raw_data/GSE10072_raw.rds\n")
 
