@@ -36,12 +36,12 @@ This project performs a full differential expression analysis on the public micr
 
 ```
 GSE10072-Lung-Adenocarcinoma-DE-Analysis/
- ├── 01_raw_data/                  # Raw ExpressionSet from GEO
+ ├── 01_raw_data/                  # GEO series-matrix ExpressionSet
  ├── 02_processed_data/            # Metadata + DEG tables
  ├── 03_scripts/                   # Analysis scripts
  │   ├── 01_download_and_QC.R
  │   ├── 02_differential_expression.R
- │   └── 03_annotation_and_clean_plots.R
+ │   └── 03_clean_plots.R
  ├── 04_figures/                   # Final figures
  │   ├── 01_expression_density.png
  │   ├── 02_volcano_clean.png
@@ -49,6 +49,10 @@ GSE10072-Lung-Adenocarcinoma-DE-Analysis/
  ├── 06_docs/
  └── README.md
 ```
+
+## Data source and original study
+
+GSE10072 was originally reported by Landi et al. (2008), *Gene expression signature of cigarette smoking and its role in lung adenocarcinoma development and survival*, **PLOS ONE** 3(2):e1651. [https://doi.org/10.1371/journal.pone.0001651](https://doi.org/10.1371/journal.pone.0001651). This repository performs a separate Tumor-versus-Normal reanalysis of the 107-sample GEO series; it does not reproduce the original paper's full smoking-stratified analyses.
 
 ## Methods Summary
 
@@ -90,7 +94,8 @@ This project was developed with R (>= 4.4) and Bioconductor (>= 3.20). Install t
 if (!require("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
-BiocManager::install(c("GEOquery", "limma", "ggplot2", "pheatmap"))
+BiocManager::install(c("GEOquery", "Biobase", "limma"))
+install.packages(c("ggplot2", "pheatmap", "dplyr", "tibble", "ggrepel"))
 ```
 
 ### 3. Run the full pipeline
@@ -98,7 +103,7 @@ BiocManager::install(c("GEOquery", "limma", "ggplot2", "pheatmap"))
 ```bash
 Rscript 03_scripts/01_download_and_QC.R
 Rscript 03_scripts/02_differential_expression.R
-Rscript 03_scripts/03_annotation_and_clean_plots.R
+Rscript 03_scripts/03_clean_plots.R
 ```
 
 ---
