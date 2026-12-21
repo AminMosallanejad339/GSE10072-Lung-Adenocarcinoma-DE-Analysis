@@ -11,7 +11,7 @@
 
 ## Project Overview
 
-This project performs a full differential expression analysis on the public microarray dataset **GSE10072** using the Bioconductor ecosystem in R.
+This project performs a probe-level differential expression analysis on the public microarray dataset **GSE10072** using the Bioconductor ecosystem in R.
 
 **Dataset:** [GSE10072](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10072)  
 - Platform: Affymetrix Human Genome U133A  
@@ -70,7 +70,7 @@ The labels in these plots are Affymetrix probe-set IDs, not gene symbols; a sepa
 ### Volcano Plot
 ![Volcano Plot](04_figures/02_volcano_clean.png)
 
-### Heatmap (Top 25 DEGs)
+### Heatmap (Top 25 significant probe sets)
 ![Heatmap](04_figures/03_heatmap_top25_clean.png)
 
 ---
@@ -98,7 +98,7 @@ BiocManager::install(c("GEOquery", "Biobase", "limma"))
 install.packages(c("ggplot2", "pheatmap", "dplyr", "tibble", "ggrepel"))
 ```
 
-### 3. Run the full pipeline
+### 3. Run the analysis pipeline
 
 ```bash
 Rscript 03_scripts/01_download_and_QC.R
