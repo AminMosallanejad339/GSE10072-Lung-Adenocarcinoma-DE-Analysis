@@ -2,7 +2,7 @@
 # Script  : 03_annotation_and_clean_plots.R
 # Project : GSE10072 Differential Expression
 # Author  : Amin Mosallanejad
-# Description: Create clean publication-ready plots (without hgu133a.db)
+# Description: Create clean plots using probe-set IDs (no gene-symbol annotation)
 # ============================================================
 
 suppressPackageStartupMessages({
@@ -16,9 +16,16 @@ suppressPackageStartupMessages({
 })
 
 # -----------------------------
-# Set working directory
+# Resolve project directory
 # -----------------------------
-project_dir <- "/mnt/e/Projection/R-Bioinformatics-GSE10072"
+# Resolve the project root from this script's location (portable across systems)
+script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+if (length(script_arg) == 0) {
+  stop("Run this script with Rscript from the command line.")
+}
+script_path <- normalizePath(sub("^--file=", "", script_arg[1]),
+                              winslash = "/", mustWork = TRUE)
+project_dir <- dirname(dirname(script_path))
 setwd(project_dir)
 
 # -----------------------------
@@ -34,7 +41,7 @@ group   <- factor(pheno$group, levels = c("Normal", "Tumor"))
 # -----------------------------
 # Simple annotation (using ProbeID for now)
 # -----------------------------
-results$GeneSymbol <- results$ProbeID   # temporary
+results$ProbeLabel <- results$ProbeID
 
 # Significant DEGs
 deg <- results %>%
@@ -67,7 +74,7 @@ volcano_clean <- ggplot(results, aes(x = logFC, y = -log10(adj.P.Val))) +
   geom_hline(yintercept = -log10(0.05), linetype = "dashed", color = "grey40", linewidth = 0.5) +
   geom_text_repel(
     data = top_genes,
-    aes(label = GeneSymbol),
+    aes(label = ProbeLabel),
     size = 3,
     max.overlaps = 15,
     box.padding = 0.35,
@@ -96,11 +103,11 @@ cat(">>> Clean Volcano plot saved: 04_figures/02_volcano_clean.png\n")
 # -----------------------------
 # Clean Heatmap (Top 25 genes)
 # -----------------------------
-cat(">>> Creating clean Heatmap (Top 25 genes)...\n")
+cat(">>> Creating clean Heatmap (Top 25 significant probe sets)...\n")
 
 top25 <- deg %>% head(25)
 mat <- expr[top25$ProbeID, ]
-rownames(mat) <- top25$GeneSymbol
+rownames(mat) <- top25$ProbeID
 mat_scaled <- t(scale(t(mat)))
 
 annotation_col <- data.frame(Group = group)
@@ -121,7 +128,7 @@ pheatmap(
   clustering_distance_cols = "euclidean",
   clustering_method = "complete",
   color = colorRampPalette(c("#1D3557", "white", "#E63946"))(100),
-  main = "Top 25 Differentially Expressed Genes\nGSE10072 - Tumor vs Normal",
+  main = "Top 25 Differentially Expressed Probe Sets\nGSE10072 - Tumor vs Normal",
   filename = "04_figures/03_heatmap_top25_clean.png",
   width = 10,
   height = 8.5
