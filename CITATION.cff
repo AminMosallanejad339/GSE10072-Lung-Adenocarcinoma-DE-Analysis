@@ -16,4 +16,4 @@ keywords:
   - GSE10072
   - R
   - Bioconductor
-abstract: "A reproducible R/Bioconductor workflow for differential expression analysis of lung adenocarcinoma versus normal lung tissue using GEO dataset GSE10072 and limma."
+abstract: "A documented R/Bioconductor workflow for probe-level differential expression analysis of lung adenocarcinoma versus normal lung tissue using GEO dataset GSE10072 and limma."
