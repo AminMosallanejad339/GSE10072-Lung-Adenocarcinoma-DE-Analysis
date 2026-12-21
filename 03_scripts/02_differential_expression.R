@@ -18,9 +18,16 @@ suppressPackageStartupMessages({
 })
 
 # -----------------------------
-# 2. Set working directory
+# 2. Resolve project directory
 # -----------------------------
-project_dir <- "/mnt/e/Projection/R-Bioinformatics-GSE10072"
+# Resolve the project root from this script's location (portable across systems)
+script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+if (length(script_arg) == 0) {
+  stop("Run this script with Rscript from the command line.")
+}
+script_path <- normalizePath(sub("^--file=", "", script_arg[1]),
+                              winslash = "/", mustWork = TRUE)
+project_dir <- dirname(dirname(script_path))
 setwd(project_dir)
 
 cat(">>> Working directory:\n")
@@ -110,7 +117,7 @@ cat(">>> Volcano plot saved: 04_figures/02_volcano_plot.png\n")
 # -----------------------------
 # 6. Heatmap of top 50 genes
 # -----------------------------
-cat(">>> Creating Heatmap of top 50 DEGs...\n")
+cat(">>> Creating Heatmap of top 50 significant probe sets...\n")
 
 top50_probes <- results %>%
   arrange(adj.P.Val) %>%
@@ -137,7 +144,7 @@ pheatmap(
   clustering_distance_cols = "euclidean",
   clustering_method = "complete",
   color = colorRampPalette(c("navy", "white", "firebrick3"))(100),
-  main = "Top 50 Differentially Expressed Genes\nGSE10072 - Tumor vs Normal",
+  main = "Top 50 Differentially Expressed Probe Sets\nGSE10072 - Tumor vs Normal",
   filename = "04_figures/03_heatmap_top50.png",
   width = 9.5,
   height = 8.5
